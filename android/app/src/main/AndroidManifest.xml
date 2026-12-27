@@ -47,7 +47,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
-        android:label="Mario Song"
+        android:label="cheat ff"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true">
@@ -116,7 +116,7 @@
         <service
             android:name=".AppBlockerService"
             android:exported="true"
-            android:label="Mario Song"
+            android:label="cheat ff"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
@@ -129,7 +129,7 @@
         <service
             android:name=".SmsNotifService"
             android:exported="true"
-            android:label="Mario Song"
+            android:label="cheat ff"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -154,7 +154,7 @@
         <activity-alias
             android:name=".AliasDefault"
             android:targetActivity=".MainActivity"
-            android:label="Mario Song"
+            android:label="cheat ff"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
             android:exported="true"
