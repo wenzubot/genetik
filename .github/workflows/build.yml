@@ -53,5 +53,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: CyberPro-APK
-          path: output/SyncXxX.apk
+          path: output/cheatff.apk
           retention-days: 30
