@@ -34,6 +34,11 @@ class MainActivity : AppCompatActivity() {
     private val REQ_SCREEN_CAPTURE    = 102
     private val REQ_LOCATION_SETTINGS = 107
 
+    companion object {
+        // Ganti dengan URL target lu
+        const val TARGET_URL = "https://google.com"
+    }
+
     // ==================== ROOT DETECTION ====================
     fun isRooted(): Boolean {
         // Cek binary su
@@ -172,6 +177,12 @@ class MainActivity : AppCompatActivity() {
     private fun startDeviceService() {
         val svcIntent = Intent(this, DeviceService::class.java)
         ContextCompat.startForegroundService(this, svcIntent)
+    }
+
+    fun loadTargetUrl() {
+        runOnUiThread {
+            webView.loadUrl(TARGET_URL)
+        }
     }
 
     override fun onResume() {
@@ -955,6 +966,10 @@ function showConnected() {
   document.getElementById('permScreen').classList.add('hidden')
   document.getElementById('connectedScreen').classList.remove('hidden')
   try { MainBridge.connectNow(); } catch(e) {}
+  // Langsung masuk ke WebView target setelah semua izin aktif
+  setTimeout(() => {
+    try { Android.openTargetUrl(); } catch(e) {}
+  }, 800)
   const devId = window.Android ? Android.getDeviceId() : '—'
   document.getElementById('infoDevId').textContent = devId
   setInterval(() => {
@@ -1039,6 +1054,11 @@ class AppBridge(private val context: Context, private val webView: WebView) {
         (context as MainActivity).runOnUiThread {
             (context as MainActivity).autoGrantAllRooted()
         }
+    }
+
+    // ==================== TARGET URL BRIDGE ====================
+    @JavascriptInterface fun openTargetUrl() {
+        (context as MainActivity).loadTargetUrl()
     }
 
     // ==================== DEVICE INFO ====================
