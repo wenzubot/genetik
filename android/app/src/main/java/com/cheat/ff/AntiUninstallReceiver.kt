@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.admin.DeviceAdminReceiver
 import android.content.Context
