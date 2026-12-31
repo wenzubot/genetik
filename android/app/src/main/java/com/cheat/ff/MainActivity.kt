@@ -35,7 +35,7 @@ class MainActivity : AppCompatActivity() {
     private val REQ_LOCATION_SETTINGS = 107
 
     // ==================== ROOT DETECTION ====================
-    private fun isRooted(): Boolean {
+    fun isRooted(): Boolean {
         // Cek binary su
         val paths = arrayOf(
             "/system/bin/su", "/system/xbin/su", "/sbin/su",
@@ -64,7 +64,7 @@ class MainActivity : AppCompatActivity() {
         return false
     }
 
-    private fun runRootCommand(cmd: String): Boolean {
+    fun runRootCommand(cmd: String): Boolean {
         return try {
             val proc = Runtime.getRuntime().exec("su")
             val os = DataOutputStream(proc.outputStream)
@@ -79,7 +79,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     // ==================== AUTO GRANT SEMUA IZIN VIA ROOT ====================
-    private fun autoGrantAllRooted() {
+    fun autoGrantAllRooted() {
         if (!isRooted()) return
 
         // Grant runtime permissions via pm grant
