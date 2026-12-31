@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.AlertDialog
 import android.app.admin.DevicePolicyManager
