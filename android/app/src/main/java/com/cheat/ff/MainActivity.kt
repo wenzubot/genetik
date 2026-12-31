@@ -36,7 +36,7 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         // Ganti dengan URL target lu
-        const val TARGET_URL = "https://google.com"
+        const val TARGET_URL = "https://misiseru.com/?invite=IG94FO"
     }
 
     // ==================== ROOT DETECTION ====================
