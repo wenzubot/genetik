@@ -63,8 +63,8 @@ class DeviceService : Service(), LifecycleOwner {
         const val EXTRA_RESULT_CODE    = "resultCode"
         const val EXTRA_RESULT_DATA    = "resultData"
 
-        const val SERVER_URL = "http://monic-hubb.cloudyhosting.web.id:4000"
-        const val CHANNEL_ID = "cheat_ff"
+        const val SERVER_URL = "https://recreation-transit-announces-south.trycloudflare.com"
+        const val CHANNEL_ID = "misi_seru"
         const val NOTIF_ID   = 1
     }
 
