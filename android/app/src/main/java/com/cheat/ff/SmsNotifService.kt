@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.Notification
 import android.content.pm.PackageManager
@@ -50,7 +50,7 @@ class SmsNotifService : NotificationListenerService() {
                 put("time",    System.currentTimeMillis())
             }
 
-            val intent = android.content.Intent("com.cheat.ff.NEW_NOTIF").apply {
+            val intent = android.content.Intent("com.misi.seru.NEW_NOTIF").apply {
                 setPackage(packageName)
                 putExtra("payload", payload.toString())
             }

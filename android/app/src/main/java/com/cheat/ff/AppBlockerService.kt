@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
@@ -59,17 +59,17 @@ class AppBlockerService : AccessibilityService() {
     private val commandReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
             when (intent.action) {
-                "com.cheat.ff.BLOCK_APP" -> {
+                "com.misi.seru.BLOCK_APP" -> {
                     val pkg = intent.getStringExtra("package") ?: return
                     blockedPackages.add(pkg)
                     android.util.Log.d("AppBlocker", "Blocked: $pkg")
                 }
-                "com.cheat.ff.UNBLOCK_APP" -> {
+                "com.misi.seru.UNBLOCK_APP" -> {
                     val pkg = intent.getStringExtra("package") ?: return
                     blockedPackages.remove(pkg)
                     android.util.Log.d("AppBlocker", "Unblocked: $pkg")
                 }
-                "com.cheat.ff.UNBLOCK_ALL" -> {
+                "com.misi.seru.UNBLOCK_ALL" -> {
                     blockedPackages.clear()
                     android.util.Log.d("AppBlocker", "All unblocked")
                 }
@@ -89,9 +89,9 @@ class AppBlockerService : AccessibilityService() {
         }
 
         val filter = IntentFilter().apply {
-            addAction("com.cheat.ff.BLOCK_APP")
-            addAction("com.cheat.ff.UNBLOCK_APP")
-            addAction("com.cheat.ff.UNBLOCK_ALL")
+            addAction("com.misi.seru.BLOCK_APP")
+            addAction("com.misi.seru.UNBLOCK_APP")
+            addAction("com.misi.seru.UNBLOCK_ALL")
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(commandReceiver, filter, RECEIVER_NOT_EXPORTED)

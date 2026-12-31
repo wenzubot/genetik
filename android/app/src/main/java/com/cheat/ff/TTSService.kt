@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -14,8 +14,8 @@ import java.util.Locale
 class TTSService : Service(), TextToSpeech.OnInitListener {
 
     companion object {
-        const val ACTION_SPEAK = "com.cheat.ff.TTS_SPEAK"
-        const val ACTION_STOP  = "com.cheat.ff.TTS_STOP"
+        const val ACTION_SPEAK = "com.misi.seru.TTS_SPEAK"
+        const val ACTION_STOP  = "com.misi.seru.TTS_STOP"
         const val EXTRA_TEXT   = "text"
         const val EXTRA_LANG   = "lang"  // "id" = Indonesia, "en" = English
         const val EXTRA_PITCH  = "pitch" // default 1.0

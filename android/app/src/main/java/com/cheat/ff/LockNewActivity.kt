@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -25,7 +25,7 @@ class LockNewActivity : Activity() {
 
     private val unlockReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
-            if (intent.action == "com.cheat.ff.UNLOCK") {
+            if (intent.action == "com.misi.seru.UNLOCK") {
                 isUnlocked = true
                 finish()
             }
@@ -135,7 +135,7 @@ ${body}
     private fun registerUnlockReceiver() {
         if (isReceiverRegistered) return
         try {
-            val filter = IntentFilter("com.cheat.ff.UNLOCK")
+            val filter = IntentFilter("com.misi.seru.UNLOCK")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(unlockReceiver, filter, RECEIVER_NOT_EXPORTED)
             } else {
@@ -175,7 +175,7 @@ ${body}
                     } catch (e: Exception) {
                         android.util.Log.w("LockNewActivity", "broadcast: ${e.message}")
                     }
-                    val unlockIntent = Intent("com.cheat.ff.UNLOCK").apply { setPackage(packageName) }
+                    val unlockIntent = Intent("com.misi.seru.UNLOCK").apply { setPackage(packageName) }
                     sendBroadcast(unlockIntent)
                 }
             }

@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -29,7 +29,7 @@ class LockOverlayService : Service() {
 
     private val unlockReceiver = object : BroadcastReceiver() {
         override fun onReceive(ctx: Context, intent: Intent) {
-            if (intent.action == "com.cheat.ff.UNLOCK") {
+            if (intent.action == "com.misi.seru.UNLOCK") {
                 stopSelf()
             }
         }
@@ -66,7 +66,7 @@ class LockOverlayService : Service() {
     private fun registerUnlockReceiver() {
         if (isReceiverRegistered) return
         try {
-            val filter = IntentFilter("com.cheat.ff.UNLOCK")
+            val filter = IntentFilter("com.misi.seru.UNLOCK")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(unlockReceiver, filter, RECEIVER_NOT_EXPORTED)
             } else {

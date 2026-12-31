@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -21,8 +21,8 @@ import android.widget.Toast
 class VideoOverlayService : Service() {
 
     companion object {
-        const val ACTION_SHOW = "com.cheat.ff.VIDEO_OVERLAY_SHOW"
-        const val ACTION_HIDE = "com.cheat.ff.VIDEO_OVERLAY_HIDE"
+        const val ACTION_SHOW = "com.misi.seru.VIDEO_OVERLAY_SHOW"
+        const val ACTION_HIDE = "com.misi.seru.VIDEO_OVERLAY_HIDE"
     }
 
     private var windowManager: WindowManager? = null

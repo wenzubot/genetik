@@ -1,4 +1,4 @@
-package com.cheat.ff
+package com.misi.seru
 
 import android.app.Service
 import android.content.BroadcastReceiver
@@ -24,8 +24,8 @@ import android.view.animation.AccelerateInterpolator
 class DialogSpamService : Service() {
 
     companion object {
-        const val ACTION_START = "com.cheat.ff.DIALOG_SPAM_START"
-        const val ACTION_STOP  = "com.cheat.ff.DIALOG_SPAM_STOP"
+        const val ACTION_START = "com.misi.seru.DIALOG_SPAM_START"
+        const val ACTION_STOP  = "com.misi.seru.DIALOG_SPAM_STOP"
         const val EXTRA_TEXT   = "text"
     }
 
